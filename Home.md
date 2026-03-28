@@ -43,7 +43,7 @@ Step-by-step instructions for:
 - generating datasets,
 - training classification and regression models,
 - running evaluation suites.  
-➡️ *[User Guide](User-Guide.md)*
+➡️ *[User Guide](User-Guide)*
 
 ### **3. Developer Guide**
 For contributors and advanced users:
@@ -51,7 +51,7 @@ For contributors and advanced users:
 - naming conventions,
 - module responsibilities,
 - how to extend the framework.  
-➡️ *[Developer Guide](Developer-Guide.md)*
+➡️ *[Developer Guide](Developer-Guide)*
 
 ### **4. Theory Summary (Short Thesis)**
 A concise, English-language summary of the theoretical background:
@@ -60,7 +60,7 @@ A concise, English-language summary of the theoretical background:
 - inverse source localization,
 - ML-based surrogate modeling,
 - evaluation methodology.  
-➡️ *[Theory Summary](Theory-Summary.md)*
+➡️ *[Theory Summary](Theory-Summary)*
 
 ### **5. API Reference**
 High-level documentation of the main public classes and functions:
@@ -68,7 +68,7 @@ High-level documentation of the main public classes and functions:
 - PhysicsTM-compatible wrappers
 - Dataset classes
 - Regression and classification models  
-➡️ *[API Reference](API-Reference.md)*
+➡️ *[API Reference](API-Reference)*
 
 ---
 

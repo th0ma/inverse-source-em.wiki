@@ -35,7 +35,7 @@ Use the following pages to navigate the documentation:
 
 ### **1. Installation & Quickstart**
 How to install the package, set up the environment, and run the basic pipelines.  
-➡️ *[Installation and Quickstart](Installation-and-Quickstart.md)*
+➡️ *[Installation and Quickstart](Installation-and-Quickstart)*
 
 ### **2. User Guide**
 Step-by-step instructions for:

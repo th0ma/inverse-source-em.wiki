@@ -134,16 +134,3 @@ python scripts/train_3src_model.py
 python scripts/train_classification_model.py
 ```
 
----
-
-## 🎉 You’re Ready
-
-You now have everything needed to:
-- run the surrogate EM model,
-- classify the number of sources,
-- perform inverse localization for 1, 2, or 3 sources,
-- generate datasets,
-- train models,
-- run evaluation suites.
-
-Continue with the **User Guide** for more details.

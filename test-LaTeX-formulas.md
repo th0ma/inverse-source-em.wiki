@@ -1,11 +1,14 @@
-$E_{\text{surf}}$ and $H_{\text{surf}}$
+### • Cartesian distances
+$$
+d =\left(x_{\mathrm{pred}},\\,y_{\mathrm{pred}}\right)-\left(x_{\mathrm{true}},\\,y_{\mathrm{true}}\right)
+$$
 
-$$\left(\rho_s,\\,\phi_s\right)$$
+### • Radii
+$$
+\rho =\left(x,\\,y\right)
+$$
 
-$$\rho,\\;\phi$$
-
-$$\rho_{\mathrm{rel}} = \dfrac{\rho_{\mathrm{abs}}}{\max\left(\rho_{\mathrm{true}},\\,10^{-12}\right)}$$  
-
-$$I_{\mathrm{rel}} = \dfrac{I_{\mathrm{abs}}}{\max\left(I_{\mathrm{true}},\\,10^{-12}\right)}$$
-
-$$\text{time\\_per\\_sample\\_ms} = 1000 \times \text{time\\_per\\_sample}$$
+### • Angles
+$$
+\phi =\text{arctan2}\left(y,\\,x\right)
+$$

@@ -594,9 +594,9 @@ performance, robustness, and runtime dimensions.
 ## Regression I (Single‑Source Localization) — Dataset Generation
 
 To train a regression model that predicts the location of a single source  
-$$\(\rho_s,\\,\phi_s\)$$
+$$\left(\rho_s,\\,\phi_s\right)$$
 from boundary field measurements, we first generate a synthetic dataset using
-the surrogate forward models for $E_{\mathrm{surf}}$ and $H_{\mathrm{surf}}$.
+the surrogate forward models for $E_{\text{surf}}$ and $H_{\text{surf}}$.
 
 Run the dataset generator:
 
@@ -619,7 +619,7 @@ The saved file contains:
 
 - `X` — input tensor of shape `(N, 4, num_angles)`  
   channels: `[Re(E), Im(E), Re(H), Im(H)]`  
-- `Y` — regression targets $\(\rho_s,\\,\phi_s\)$  
+- `Y` — regression targets $\left(\rho_s,\\,\phi_s\right)$  
 - `theta_obs` — observation angles  
 - `ymax_E`, `ymax_H` — normalization constants  
 - `R` — domain radius
@@ -631,9 +631,7 @@ This dataset is used in the next step to train the single‑source regression mo
 
 After generating the dataset, we train a multitask regression model that
 predicts the source location  
-$$
-\left(\rho_s,\\,\phi_s\right)
-$$
+$$\left(\rho_s,\\,\phi_s\right)$$
 and the source strength $I$ from the boundary fields.
 
 Run the training script:
@@ -651,7 +649,7 @@ This launches the full training pipeline:
    - localization loss  
    - strength loss  
    - field-consistency loss via the surrogate forward model  
-   - uncertainty weighting using $s_{xy}, s_I, s_f$
+   - uncertainty weighting using $s_{xy},\\,s_I,\\,s_f$
 5. Saves checkpoints to:
 
 ```
@@ -668,9 +666,9 @@ To evaluate the performance of the single‑source regression model, we compute
 absolute and relative errors for all predicted quantities:
 
 - Cartesian localization error  
-  $$\left(x, y\right)$$
+  $$\left(x,\\,y\right)$$
 - Polar errors  
-  $$\rho,\;\phi$$
+  $$\rho,\\;\phi$$
 - Strength error  
   $$I$$
 - Relative errors  
@@ -707,14 +705,14 @@ we compute absolute and relative errors for all predicted quantities:
   $$\left(x,\\,y\right)$$
 
 - Polar absolute errors  
-  $$\rho,\;\phi$$
+  $$\rho,\\;\phi$$
 
 - Strength absolute error  
   $$I$$
 
 - Relative errors  
-  $$\rho_{\mathrm{rel}} = \dfrac{\rho_{\mathrm{abs}}}{\max\left(\rho_{\mathrm{true}},\,10^{-12}\right)}$$  
-  $$I_{\mathrm{rel}} = \dfrac{I_{\mathrm{abs}}}{\max\left(I_{\mathrm{true}},\,10^{-12}\right)}$$
+  $$\rho_{\mathrm{rel}} = \dfrac{\rho_{\mathrm{abs}}}{\max\left(\rho_{\mathrm{true}},\\,10^{-12}\right)}$$  
+  $$I_{\mathrm{rel}} = \dfrac{I_{\mathrm{abs}}}{\max\left(I_{\mathrm{true}},\\,10^{-12}\right)}$$
 
 Run the evaluation:
 
@@ -748,14 +746,14 @@ For each noise level, we compute:
   $$\left(x,\\,y\right)$$
 
 - Polar absolute errors  
-  $$\rho,\;\phi$$
+  $$\rho,\\;\phi$$
 
 - Strength absolute error  
   $$I$$
 
 - Relative errors  
-  $$\rho_{\mathrm{rel}} = \dfrac{\rho_{\mathrm{abs}}}{\max\left(\rho_{\mathrm{true}},\,10^{-12}\right)}$$  
-  $$I_{\mathrm{rel}} = \dfrac{I_{\mathrm{abs}}}{\max\left(I_{\mathrm{true}},\,10^{-12}\right)}$$
+  $$\rho_{\mathrm{rel}} = \dfrac{\rho_{\mathrm{abs}}}{\max\left(\rho_{\mathrm{true}},\\,10^{-12}\right)}$$  
+  $$I_{\mathrm{rel}} = \dfrac{I_{\mathrm{abs}}}{\max\left(I_{\mathrm{true}},\\,10^{-12}\right)}$$
 
 Run the evaluation:
 
@@ -778,17 +776,13 @@ boundary measurements and for validating robustness in realistic scenarios.
 To measure the inference speed of the single‑source regression model, we compute:
 
 - **time per sample** (ms), using batch size 32 as reference  
-  $$
-  \text{time\_per\_sample\_ms} = 1000 \times \text{time\_per\_sample}
-  $$
+  $$\text{time\\_per\\_sample\\_ms} = 1000 \times \text{time\\_per\\_sample}$$
 
 - **throughput** (samples per second)  
-  $$
-  \text{throughput} = \dfrac{1}{\text{time\_per\_sample}}
-  $$
+  $$\text{throughput} = \dfrac{1}{\text{time\\_per\\_sample}}$$
 
 - **batch‑scaling performance** for batch sizes  
-  $$\left(1,\,8,\,32,\,128\right)$$  
+  $$\left(1,\\,8,\\,32,\\,128\right)$$  
   measuring how inference time per sample changes with batch size
 
 Run the evaluation:
@@ -823,18 +817,18 @@ and executes the full evaluation suite:
 
 1. **Accuracy**  
    Absolute and relative errors for  
-   $$\left(x,\\,y\right),\;\rho,\;\phi,\;I$$
+   $$\left(x,\\,y\right),\\;\rho,\\;\phi,\\;I$$
 
 2. **Error Tables**  
    Full error arrays + summary statistics (mean, p50, p90, p99)
 
 3. **Noise Robustness**  
    Performance under Gaussian noise levels  
-   $$\sigma \in \left(0.0,\,0.01,\,0.03,\,0.05,\,0.10\right)$$
+   $$\sigma\in\left(0.0,\\,0.01,\\,0.03,\\,0.05,\\,0.10\right)$$
 
 4. **Timing**  
    Inference latency, throughput, and batch‑scaling  
-   $$\left(1,\,8,\,32,\,128\right)$$
+   $$\left(1,\\,8,\\,32,\\,128\right)$$
 
 Run the full evaluation:
 

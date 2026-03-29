@@ -1,14 +1,5 @@
-### • Cartesian distances
 $$
-d =\left(x_{\mathrm{pred}},\\,y_{\mathrm{pred}}\right)-\left(x_{\mathrm{true}},\\,y_{\mathrm{true}}\right)
-$$
-
-### • Radii
-$$
-\rho =\left(x,\\,y\right)
-$$
-
-### • Angles
-$$
-\phi =\text{arctan2}\left(y,\\,x\right)
+\left(\text{predA}\rightarrow\text{trueA},\\,\text{predB}\rightarrow\text{trueB}\right),
+\qquad
+\left(\text{predA}\rightarrow\text{trueB},\\,\text{predB}\rightarrow\text{trueA}\right)
 $$

@@ -203,13 +203,13 @@ The classification module addresses a fundamental inverse problem:
 **given boundary field measurements, determine how many sources are active inside the domain.**
 
 Unlike the surrogate models — which approximate the forward map  
-$(\rho_s, \phi_s, \theta) \mapsto (E_{\text{surf}}, H_{\text{surf}})$ —  
+$(\rho_s,\\,\phi_s,\\,\theta)\mapsto(E_{\text{surf}},\\,H_{\text{surf}})$ —  
 the classification pipeline learns a *discrete* mapping:
 
 $$
-(E_{\mathrm{surf}}(\theta),\; H_{\mathrm{surf}}(\theta))
+(E_{\mathrm{surf}}(\theta),\\,H_{\mathrm{surf}}(\theta))
 \longrightarrow
-S \in \{1,2,3,4,5\}
+S\in\\{1,2,3,4,5\\}
 $$
 
 
@@ -232,7 +232,7 @@ The following sections describe each step in detail.
 ## Classification Dataset Generation
 
 To train a classifier that predicts the number of active sources  
-$S \in \{ 1, 2, 3, 4, 5 \} $ from boundary field measurements, we first need to
+$S\in\\{1,2,3,4,5\\}$ from boundary field measurements, we first need to
 generate a labeled dataset.  
 This dataset is created synthetically using the surrogate forward model, which
 allows fast sampling of multi‑source configurations.
@@ -291,7 +291,7 @@ This dataset is then used to train the classification model described in the nex
 
 Once the classification dataset has been generated, you can train a neural
 network to predict the number of active sources  
-$S \in \{ 1, 2, 3, 4, 5 \} $ from boundary field measurements.
+$S\in\\{1,2,3,4,5\\}$ from boundary field measurements.
 
 Training is performed using the built‑in `ResNet1D` classifier, which operates
 on the 4‑channel input:
@@ -589,5 +589,266 @@ The Python API returns a dictionary:
 
 This provides a complete, standardized evaluation of the classifier across
 performance, robustness, and runtime dimensions.
+
+
+## Regression I (Single‑Source Localization) — Dataset Generation
+
+To train a regression model that predicts the location of a single source  
+$$\(\rho_s,\\,\phi_s\)$$
+from boundary field measurements, we first generate a synthetic dataset using
+the surrogate forward models for $E_{\mathrm{surf}}$ and $H_{\mathrm{surf}}$.
+
+Run the dataset generator:
+
+```bash
+python scripts/make_1src_dataset.py
+```
+
+This script:
+
+1. Loads the canonical surrogate models  
+2. Generates $N$ single‑source samples using the surrogate forward map  
+3. Applies 2‑pass normalization  
+4. Saves the dataset to:
+
+```
+data/regression_1src/dataset_1src.npz
+```
+
+The saved file contains:
+
+- `X` — input tensor of shape `(N, 4, num_angles)`  
+  channels: `[Re(E), Im(E), Re(H), Im(H)]`  
+- `Y` — regression targets $\(\rho_s,\\,\phi_s\)$  
+- `theta_obs` — observation angles  
+- `ymax_E`, `ymax_H` — normalization constants  
+- `R` — domain radius
+
+This dataset is used in the next step to train the single‑source regression model.
+
+
+## Regression I — Training the Single‑Source Localization Model
+
+After generating the dataset, we train a multitask regression model that
+predicts the source location  
+$$
+\left(\rho_s,\\,\phi_s\right)
+$$
+and the source strength $I$ from the boundary fields.
+
+Run the training script:
+
+```bash
+python scripts/train_1src_model.py
+```
+
+This launches the full training pipeline:
+
+1. Loads `dataset_1src.npz`
+2. Splits into train/validation sets
+3. Builds the multitask network with shared encoder
+4. Computes the total loss:
+   - localization loss  
+   - strength loss  
+   - field-consistency loss via the surrogate forward model  
+   - uncertainty weighting using $s_{xy}, s_I, s_f$
+5. Saves checkpoints to:
+
+```
+models/regression_1src/
+```
+
+Training stops early when validation loss stops improving. The best-performing
+checkpoint is stored automatically.
+
+
+## Regression I — Accuracy Evaluation
+
+To evaluate the performance of the single‑source regression model, we compute
+absolute and relative errors for all predicted quantities:
+
+- Cartesian localization error  
+  $$\left(x, y\right)$$
+- Polar errors  
+  $$\rho,\;\phi$$
+- Strength error  
+  $$I$$
+- Relative errors  
+  $$\rho_{\mathrm{rel}} = \frac{\rho_{\mathrm{abs}}}{\max\left(\rho_{\mathrm{true}}, 10^{-12}\right)}$$  
+  $$I_{\mathrm{rel}} = \frac{I_{\mathrm{abs}}}{\max\left(I_{\mathrm{true}}, 10^{-12}\right)}$$
+
+Run the evaluation:
+
+```python
+from inverse_source_em.evaluation.regression_1src_accuracy import evaluate
+out = evaluate(model, X_test, Y_test, device="cpu")
+print(out)
+```
+
+The returned dictionary contains summary statistics (mean, p50, p90, p99) for:
+
+- `xy_abs`
+- `rho_abs`
+- `phi_abs`
+- `I_abs`
+- `rho_rel`
+- `I_rel`
+
+These metrics quantify localization accuracy, angular precision, and strength
+prediction quality.
+
+
+## Regression I — Error Tables (Full Error Arrays + Summaries)
+
+To analyze the full error distributions of the single‑source regression model,
+we compute absolute and relative errors for all predicted quantities:
+
+- Cartesian localization error  
+  $$\left(x,\\,y\right)$$
+
+- Polar absolute errors  
+  $$\rho,\;\phi$$
+
+- Strength absolute error  
+  $$I$$
+
+- Relative errors  
+  $$\rho_{\mathrm{rel}} = \dfrac{\rho_{\mathrm{abs}}}{\max\left(\rho_{\mathrm{true}},\,10^{-12}\right)}$$  
+  $$I_{\mathrm{rel}} = \dfrac{I_{\mathrm{abs}}}{\max\left(I_{\mathrm{true}},\,10^{-12}\right)}$$
+
+Run the evaluation:
+
+```python
+from inverse_source_em.evaluation.regression_1src_error_tables import evaluate
+out = evaluate(model, X_test, Y_test, device="cpu")
+```
+
+The returned dictionary contains:
+
+### • Full error arrays (as Python lists)
+- `xy_abs`, `rho_abs`, `phi_abs`, `I_abs`, `rho_rel`, `I_rel`
+
+### • Summary statistics for each error type
+- mean  
+- p50 (median)  
+- p90  
+- p99  
+
+This module is ideal for generating histograms, violin plots, and detailed
+statistical analyses of the model’s performance across the entire test set.
+
+
+## Regression I — Noise Robustness Evaluation
+
+To assess how the single‑source regression model behaves under measurement noise,
+we evaluate its performance across multiple Gaussian noise levels $\sigma$.
+For each noise level, we compute:
+
+- Cartesian localization error  
+  $$\left(x,\\,y\right)$$
+
+- Polar absolute errors  
+  $$\rho,\;\phi$$
+
+- Strength absolute error  
+  $$I$$
+
+- Relative errors  
+  $$\rho_{\mathrm{rel}} = \dfrac{\rho_{\mathrm{abs}}}{\max\left(\rho_{\mathrm{true}},\,10^{-12}\right)}$$  
+  $$I_{\mathrm{rel}} = \dfrac{I_{\mathrm{abs}}}{\max\left(I_{\mathrm{true}},\,10^{-12}\right)}$$
+
+Run the evaluation:
+
+```python
+from inverse_source_em.evaluation.regression_1src_noise_robustness import evaluate
+out = evaluate(model, X_test, Y_test, device="cpu")
+```
+
+The returned dictionary contains:
+
+- the list of tested noise levels  
+- summary statistics (mean, p50, p90, p99) for each error type at each noise level
+
+This module is essential for quantifying how sensitive the model is to noisy
+boundary measurements and for validating robustness in realistic scenarios.
+
+
+## Regression I — Inference Timing Evaluation
+
+To measure the inference speed of the single‑source regression model, we compute:
+
+- **time per sample** (ms), using batch size 32 as reference  
+  $$
+  \text{time\_per\_sample\_ms} = 1000 \times \text{time\_per\_sample}
+  $$
+
+- **throughput** (samples per second)  
+  $$
+  \text{throughput} = \dfrac{1}{\text{time\_per\_sample}}
+  $$
+
+- **batch‑scaling performance** for batch sizes  
+  $$\left(1,\,8,\,32,\,128\right)$$  
+  measuring how inference time per sample changes with batch size
+
+Run the evaluation:
+
+```python
+from inverse_source_em.evaluation.regression_1src_timing import evaluate
+out = evaluate(model, X_test, Y_test, device="cpu")
+```
+
+The returned dictionary contains:
+
+- `time_per_sample_ms` — latency per sample  
+- `throughput_samples_per_sec` — inference throughput  
+- `batch_scaling` — timing for batch sizes 1, 8, 32, 128
+
+This module is essential for profiling model performance and comparing hardware
+configurations or model variants.
+
+
+## Regression I — Full Evaluation Suite
+
+To run the complete evaluation pipeline for the single‑source regression model,
+use the `run_all` module. It automatically loads:
+
+- the dataset  
+  `data/regression_1src/dataset_1src.npz`
+
+- the latest checkpoint  
+  `models/regression_1src/best_epoch_xxxx.pth`
+
+and executes the full evaluation suite:
+
+1. **Accuracy**  
+   Absolute and relative errors for  
+   $$\left(x,\\,y\right),\;\rho,\;\phi,\;I$$
+
+2. **Error Tables**  
+   Full error arrays + summary statistics (mean, p50, p90, p99)
+
+3. **Noise Robustness**  
+   Performance under Gaussian noise levels  
+   $$\sigma \in \left(0.0,\,0.01,\,0.03,\,0.05,\,0.10\right)$$
+
+4. **Timing**  
+   Inference latency, throughput, and batch‑scaling  
+   $$\left(1,\,8,\,32,\,128\right)$$
+
+Run the full evaluation:
+
+```python
+from inverse_source_em.evaluation.regression_1src_run_all import run_all
+out = run_all(project_root=".")
+```
+
+The returned dictionary contains:
+
+- `overall_status` — `"passed"` or `"failed"`  
+- `results` — detailed outputs from all evaluation modules
+
+This script provides a complete diagnostic snapshot of model performance,
+robustness, and computational efficiency.
 
 

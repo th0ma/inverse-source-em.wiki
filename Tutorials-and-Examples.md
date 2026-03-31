@@ -547,14 +547,10 @@ For each grid point $(\rho_i, \theta_j)$ the evaluation computes:
 
 
 - **Absolute error**  
-    $$
-    ERR_{abs} = |E_{phys} - E_{sur}|
-    $$
+    $$ERR_{abs} = |E_{phys} - E_{sur}|$$
 
 - **Relative error**  
-    $$
-    ERR_{rel} = \frac{|E_{phys} - E_{sur}|}{|E_{phys}| + 10^{-12}}
-    $$
+    $$ERR_{rel} = \frac{|E_{phys} - E_{sur}|}{|E_{phys}| + 10^{-12}}$$
 
 The same formulas apply to $H_{\text{surf}}$.
 
@@ -708,14 +704,10 @@ The sampled arrays have shape `(N,)`:
 For each sampled point, the evaluation computes:
 
 -   **Absolute error**
-    $$
-    \Delta E = E_{phys} - E_{sur}
-    $$
+    $$\Delta E = E_{phys} - E_{sur}$$
     
 -   **Relative error** 
-    $$
-    ERR_E = \frac{|\Delta E|}{|E_{phys}| + 10^{-12}}
-    $$
+    $$ERR_E = \frac{|\Delta E|}{|E_{phys}| + 10^{-12}}$$
     
 
 The same definitions apply to Hsurf.

@@ -304,11 +304,7 @@ sampled at 30 observation angles.
 
 ### Output
 
-A probability distribution over the classes:
-
-$$
-\left\{ 1, 2, 3, 4, 5 \right\}
-$$
+A probability distribution over the classes: $\\{ 1, 2, 3, 4, 5 \\}$
 
 ### Structure
 

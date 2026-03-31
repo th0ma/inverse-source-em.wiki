@@ -247,11 +247,13 @@ To create large datasets for classification and regression without repeatedly ca
 
 ### 2. Field‑Consistency Losses
 
-In 1‑source regression, the predicted Cartesian coordinates are converted to polar:
+In 1‑source regression, the predicted Cartesian coordinates are converted to polar:  
+
 $$
 \rho = \sqrt{x^2 + y^2}, \quad
 \phi = \mathrm{atan2}\left( y, x \right)
 $$
+
 The surrogate synthesizes the corresponding fields, which are compared to the measured ones.
 
 ### 3. Fast Inference

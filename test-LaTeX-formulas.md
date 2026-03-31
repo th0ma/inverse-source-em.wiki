@@ -1,1 +1,0 @@
-$\left(\rho,\phi,I\right)$

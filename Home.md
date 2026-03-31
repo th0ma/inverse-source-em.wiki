@@ -68,7 +68,7 @@ High-level documentation of the main public classes and functions:
 - PhysicsTM-compatible wrappers
 - Dataset classes
 - Regression and classification models  
-➡️ *[API Reference](API-Reference)*
+➡️ *[API Reference](https://th0ma.github.io/inverse-source-em/inverse_source_em.html)*
 
 ---
 

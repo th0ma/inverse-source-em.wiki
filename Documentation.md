@@ -224,7 +224,8 @@ The training loop handles:
 
 ### Loss Function  
 
-The surrogate uses standard MSE:
+The surrogate uses standard MSE:  
+
 $$
 L = \left\|y_\text{pred}-y_\text{true}\right\|^2
 $$

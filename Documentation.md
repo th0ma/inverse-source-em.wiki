@@ -466,7 +466,7 @@ The loss is designed to enforce geometric consistency and reduce permutation amb
 For each source:
 
 $$
-d_A = \left|\left( x_1, y_1\right) - \left( x_1^*, y_1^* \right) \right|
+d_A = |\left( x_1, y_1\right) - \left( x_1^*, y_1^* \right) |
 $$
 
 and similarly for the second source.

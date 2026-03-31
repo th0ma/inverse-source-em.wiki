@@ -945,8 +945,7 @@ and keep the assignment with the smaller total distance error. Distances are
 computed in the 2D output space:
 
 $$
-d = \left\lVert \left(x_{\mathrm{pred}},\\,y_{\mathrm{pred}}\right)
-      - \left(x_{\mathrm{true}},\\,y_{\mathrm{true}}\right) \right\rVert_2
+d =  \left(x_{\mathrm{pred}},\\,y_{\mathrm{pred}}\right) - \left(x_{\mathrm{true}},\\,y_{\mathrm{true}}\right) 
 $$
 
 Run the evaluation:

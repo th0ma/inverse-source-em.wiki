@@ -40,14 +40,14 @@ To customize:
 
 ### 2. What the Script Does
 
-#### a) Instantiate the physics solver
+#### a. Instantiate the physics solver
 ```python
 from inverse_source_em.physics.physics_tm import PhysicsTM
 phys = PhysicsTM()
 ```
 This provides the analytical TM‑polarized forward model.
 
-#### b) Instantiate the surrogate data generator
+#### b. Instantiate the surrogate data generator
 ```python
 from inverse_source_em.data.generator_surrogate import SurrogateDataGenerator
 
@@ -67,7 +67,7 @@ The generator handles:
 -   saving `.npz` files
     
 
-#### c) Generate Esurf and Hsurf datasets
+#### c. Generate Esurf and Hsurf datasets
 ```python
 X_E, Y_E = gen.generate(kind="Esurf", n_sources=args.sources)
 gen.save_npz(X_E, Y_E, "Esurf.npz")
@@ -86,7 +86,7 @@ where:
 -   M = number of observation angles
     
 
-#### d) Validation report
+#### d. Validation report
 ```python
 def report_dataset(path):
     data = np.load(path)
@@ -546,9 +546,15 @@ This grid is chosen for:
 For each grid point $(\rho_i, \theta_j)$ the evaluation computes:
 
 
-- **Absolute error**  $$ERR_{abs} = |E_{phys} - E_{sur}|$$
+- **Absolute error**  
+    $$
+    ERR_{abs} = |E_{phys} - E_{sur}|
+    $$
 
-- **Relative error**  $$ERR_{rel} = \frac{|E_{phys} - E_{sur}|}{|E_{phys}| + 10^{-12}}$$
+- **Relative error**  
+    $$
+    ERR_{rel} = \frac{|E_{phys} - E_{sur}|}{|E_{phys}| + 10^{-12}}
+    $$
 
 The same formulas apply to $H_{\text{surf}}$.
 
@@ -701,9 +707,15 @@ The sampled arrays have shape `(N,)`:
 
 For each sampled point, the evaluation computes:
 
--   **Absolute error** $$\Delta E = E_{phys} - E_{sur}$$
+-   **Absolute error**
+    $$
+    \Delta E = E_{phys} - E_{sur}
+    $$
     
--   **Relative error** $$ERR_E = \frac{|\Delta E|}{|E_{phys}| + 10^{-12}}$$
+-   **Relative error** 
+    $$
+    ERR_E = \frac{|\Delta E|}{|E_{phys}| + 10^{-12}}
+    $$
     
 
 The same definitions apply to Hsurf.
@@ -816,9 +828,7 @@ is physically consistent with its electric field $E_{\text{surf}}(\theta)$ accor
 Maxwell boundary condition for TM polarization:
 
 $$
-H_{\text{surf}}(\theta)
-= \frac{1}{\omega \mu_0}
-\left. \frac{\partial E}{\partial \rho} \right|_{\rho = R}.
+H_{\text{surf}}(\theta)= \frac{1}{\omega \mu_0}\left| \frac{\partial E}{\partial \rho} \right|_{\rho = R}.
 $$
 
 Using its series representation, `PhysicsTM` can compute the radial derivative
@@ -893,9 +903,7 @@ The helper function `_compute_H_from_E_derivative` uses:
 to compute:
 
 $$
-H_{\text{surf}}(\theta)
-= \frac{1}{\omega \mu_0}
-\left. \frac{\partial E}{\partial \rho} \right|_{\rho = R}
+H_{\text{surf}}(\theta)= \frac{1}{\omega \mu_0}\left| \frac{\partial E}{\partial \rho} \right|_{\rho = R}
 $$
 
 

@@ -47,6 +47,11 @@ Key entry points:
 
 ---
 
+# API Reference
+- [API Reference](https://th0ma.github.io/inverse-source-em/inverse_source_em.html)
+
+---
+
 ## 🧭 Project Repository
 
 Full source code:  

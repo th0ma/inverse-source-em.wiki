@@ -5,14 +5,14 @@ This summary is based on the theoretical formulation presented in: **N. Pallikar
 ### 1. Formulation of the direct problem
 
 A circular cylinder of radius $a$, infinite along the $z$-axis, consists of a magnetodielectric material with relative real dielectric permittivity $\epsilon_1$ and relative real magnetic permeability $\mu_1$. The cylinder has a cross section $D$ on the $xy$-plane and lies in vacuum characterized by real wavenumber $k_0$, permittivity $\epsilon_0$, and permeability $\mu_0$.
-There exist $N$, infinite along $z$, internal line sourses that radiate *individual E*-polarized primary fields of the form $\mathbf{E}_j^{pr}\left(\mathbf{r}\right)=\hat{\mathbf{z}}E_j^{pr}\left(\mathbf{r}\right)$, for $j=1,\dots,N$. Assuming and suppressing an $e^{-i\omega t}$ harmonic time dependence, where $\omega$ is the angular frequency, these fields are given by
+There exist $N$, infinite along $z$, internal line sourses that radiate *individual E*-polarized primary fields of the form $\vec{E}_j^{pr}\left(\vec{r}\right)=\hat{\vec{z}}E_j^{pr}\left(\vec{r}\right)$, for $j=1,\dots,N$. Assuming and suppressing an $e^{-i\omega t}$ harmonic time dependence, where $\omega$ is the angular frequency, these fields are given by
 
 $$
-E^{\text{pri}}_j(\mathbf{r})=
-A I_j H_0^{(1)}\left(k_1 |\mathbf{r} - \mathbf{r}_j|\right),\quad\mathbf{r}\ne\mathbf{r}_j,
+E^{\text{pri}}_j(\vec{r})=
+A I_j H_0^{(1)}\left(k_1 |\vec{r} - \vec{r}_j|\right),\quad\vec{r}\ne\vec{r}_j,
 $$
 
-with $\mathbf{r}=\left(\rho,\phi\right)$ and $\mathbf{r}_j=\left(\rho_j,\phi_j\right)$ the observation vector and the *j*-th source's position vector in polar coordinates, $H_0\equiv H_0^{(1)}$ the 0th order cylindrical Hankel function of the first kind, $I_j$ the current filament (strength) of each line source, $k_1=k_0\eta$ is the real wavenumber of the cylinder (with $\eta$ its refractive index) and $A=−\omega\mu_0\mu_1/4$. A shematic example with $N=2$ internal sources is shown in the bellow figure, illustrating the infinite cylinder and its corresponding cross section.
+with $\vec{r}=\left(\rho,\phi\right)$ and $\vec{r}_j=\left(\rho_j,\phi_j\right)$ the observation vector and the *j*-th source's position vector in polar coordinates, $H_0\equiv H_0^{(1)}$ the 0th order cylindrical Hankel function of the first kind, $I_j$ the current filament (strength) of each line source, $k_1=k_0\eta$ is the real wavenumber of the cylinder (with $\eta$ its refractive index) and $A=−\omega\mu_0\mu_1/4$. A shematic example with $N=2$ internal sources is shown in the bellow figure, illustrating the infinite cylinder and its corresponding cross section.
 
 
 <img width="401" height="417" alt="fig.1" src="https://github.com/user-attachments/assets/cef2132e-4e42-452f-9900-c96a0b55619b" />
@@ -23,48 +23,48 @@ with $\mathbf{r}=\left(\rho,\phi\right)$ and $\mathbf{r}_j=\left(\rho_j,\phi_j\r
 The cylinder perturbs the primary fields generating the overall external field $E_0$ (for $\rho>a$) and the overall field $E_1$(for $\rho<a$), given by
 
 $$
-E_1(\mathbf{r})=E^{\text{sec}}(\mathbf{r})+E^{\text{pr}}(\mathbf{r}),
-\quad\mathbf{r}\in D\setminus\\{\mathbf{r}_j|j=1,\dots,N\\}
+E_1(\vec{r})=E^{\text{sec}}(\vec{r})+E^{\text{pr}}(\vec{r}),
+\quad\vec{r}\in D\setminus\\{\vec{r}_j|j=1,\dots,N\\}
 $$
 
 Here, $E^{\text{sec}}$ is the overall secondary field in $D$ and $E^{\text{pr}}$ the overall primary field, given repectively by
 
 $$
-E^{\text{sec}}(\mathbf{r})=\sum_{j=1}^N E_j^{\text{sec}}(\mathbf{r}),\quad\mathbf{r}\in D,
+E^{\text{sec}}(\vec{r})=\sum_{j=1}^N E_j^{\text{sec}}(\vec{r}),\quad\vec{r}\in D,
 $$
 
 $$
-E^{\text{pr}}(\mathbf{r})=\sum_{j=1}^N E_j^{\text{pr}}(\mathbf{r}),\quad\mathbf{r}\ne\mathbf{r}_j,
+E^{\text{pr}}(\vec{r})=\sum_{j=1}^N E_j^{\text{pr}}(\vec{r}),\quad\vec{r}\ne\vec{r}_j,
 $$
 
 with $E_j^{\text{sec}}$ the secondary field in $D$ due to the perturbation of the primary filed $E_j^{\text{pr}}$ by the cylinder.
 The considered boundary value problem consists in determining the overall electric field functions $E_j^{\text{sec}}\in\mathcal{C}^2(D)\cap\mathcal{C}^1(\overline{D})$ and $E_0\in\mathcal{C}^2(\mathbb{R}^2\setminus\overline{D})\cap\mathcal{C}^1(\mathbb{R}^2\setminus D)$. These fields satisfy the following scalar Helmholtz equations.
 
 $$
-\mathrm{\nabla}^2E_0\left(\mathbf{r}\right)+k_0^2E_0\left(\mathbf{r}\right)=0,\quad\rho>a
+\mathrm{\nabla}^2E_0\left(\vec{r}\right)+k_0^2E_0\left(\vec{r}\right)=0,\quad\rho>a
 $$
 
 $$
-\mathrm{\nabla}^2E^{\mathrm{sec}}\left(\mathbf{r}\right)+k_1^2E^{\mathrm{sec}}\left(\mathbf{r}\right)=0,\quad\le\rho<a
+\mathrm{\nabla}^2E^{\mathrm{sec}}\left(\vec{r}\right)+k_1^2E^{\mathrm{sec}}\left(\vec{r}\right)=0,\quad\le\rho<a
 $$
 
 as well as the transmission boundary conditions
 
 $$
-E_0\left(\mathbf{r}\right)-E^{\mathrm{sec}}\left(\mathbf{r}\right)=E^{\mathrm{pr}}\left(\mathbf{r}\right),\quad\rho=a
+E_0\left(\vec{r}\right)-E^{\mathrm{sec}}\left(\vec{r}\right)=E^{\mathrm{pr}}\left(\vec{r}\right),\quad\rho=a
 $$
 
 $$
-\frac{\partial E_0\left(\mathbf{r}\right)}{\partial\rho}-\frac{1}{\mu_1}\frac{\partial E^{\mathrm{sec}}\left(\mathbf{r}\right)}{\partial\rho}=\frac{1}{\mu_1}\frac{\partial E^{\mathrm{pr}}\left(\mathbf{r}\right)}{\partial\rho},\quad\rho=a
+\frac{\partial E_0\left(\vec{r}\right)}{\partial\rho}-\frac{1}{\mu_1}\frac{\partial E^{\mathrm{sec}}\left(\vec{r}\right)}{\partial\rho}=\frac{1}{\mu_1}\frac{\partial E^{\mathrm{pr}}\left(\vec{r}\right)}{\partial\rho},\quad\rho=a
 $$
 
 Moreover, the overall external field $E_0$ satisfies the 2-D Sommerfeld radiation condition
 
 $$
-\lim_{\rho\rightarrow\infty}{\sqrt\rho}\left(\frac{\partial E_0\left(\mathbf{r}\right)}{\partial\rho}-ik_0E_0\left(\mathbf{r}\right)\right)=0
+\lim_{\rho\rightarrow\infty}{\sqrt\rho}\left(\frac{\partial E_0\left(\vec{r}\right)}{\partial\rho}-ik_0E_0\left(\vec{r}\right)\right)=0
 $$
 
-uniformly over all directions $\hat{\mathbf{r}}=\mathbf{r}/\rho$.
+uniformly over all directions $\hat{\vec{r}}=\vec{r}/\rho$.
 
 ### 2. Exact solution of the direct problem
 For the solution of the direct scattering problem, we apply an overall superposition method. In particular, we define the following 2D *observation functions*
@@ -79,40 +79,41 @@ $$
 \mathcal{G}_n\left(x_n\right)=\sum_{j=1}^{N}I_j e^{-in\phi_j}x_{n,j}
 $$
 
-where $\mathbf{x}_n=\left(x_{n,1},x_{n,2},\cdots,x_{n,N}\right)\in\mathbb{C}^N$. By means of the excitation operator and the observation functions, the overall electric field $E_0$, and the overall secondary electric field $E^\text{sec}$, respectively, take the form
+where $\vec{x}_n=\left(x_{n,1},x_{n,2},\cdots,x_{n,N}\right)\in\mathbb{C}^N$. By means of the excitation operator and the observation functions, the overall electric field $E_0$, and the overall secondary electric field $E^\text{sec}$, respectively, take the form
 
 $$
-E_0\left(\rho,\phi\right)=A\sum_{n=-\infty}^{+\infty}\mathcal{G}_n\left(\mathbf{a}_n\right)\mathcal{H}_{n,0}\left(\rho,\phi\right),
+E_0\left(\rho,\phi\right)=A\sum_{n=-\infty}^{+\infty}\mathcal{G}_n\left(\vec{a}_n\right)\mathcal{H}_{n,0}\left(\rho,\phi\right),
 $$
 
 $$
-E^\text{sec}\left(\rho,\phi\right)=A\sum_{n=-\infty}^{+\infty}\mathcal{G}_n\left(\mathbf{b}_n\right)\mathcal{J}_n\left(\rho,\phi\right),
+E^\text{sec}\left(\rho,\phi\right)=A\sum_{n=-\infty}^{+\infty}\mathcal{G}_n\left(\vec{b}_n\right)\mathcal{J}_n\left(\rho,\phi\right),
 $$
 
 where
 
 $$
-\mathbf{a}_n=\left(a_{n,1},\ldots,a_{n,N}\right),\quad\mathbf{b}_n=\left(b_{n,1},\ldots,b_{n,N}\right)
+\vec{a}_n=\left(a_{n,1},\ldots,a_{n,N}\right),\quad\vec{b}_n=\left(b_{n,1},\ldots,b_{n,N}\right)
 $$
 
 are the vectors with components the unknown coefficients of the individual fields corresponding to each line source. On the other hand, the known overall primary field is given by
 
 $$
-E^{\text{Pr}}\left(\rho,\phi\right)=A\sum_{n=-\infty}^{+\infty}\mathcal{G}_\mathbf{n}\left(d_n\right)\mathcal{H}_{n,1}\left(\rho,\phi\right),\quad\rho>\max\{\rho_j:j=1,\dots,N\}
+E^{\text{Pr}}\left(\rho,\phi\right)=A\sum_{n=-\infty}^{+\infty}\mathcal{G}_\vec{n}\left(d_n\right)\mathcal{H}_{n,1}\left(\rho,\phi\right),\quad\rho>\max\{\rho_j:j=1,\dots,N\}
 $$
+
 with
 
 $$
-\mathbf{d}_n=\left(J_n\left(k_1\rho_1\right),\dots,J_n\left(k_1\rho_N\right)\right)
+\vec{d}_n=\left(J_n\left(k_1\rho_1\right),\dots,J_n\left(k_1\rho_N\right)\right)
 $$
 
 Imposing the transmission boundary conditions on $\rho=a$, we arrive at
 
 $$
-\mathcal{G}_n\left(\mathbf{a}_n\right)=-\frac{2i}{k_0 a\pi} \frac{\mathcal{G}_n\left(\mathbf{d}_n\right)}{\eta J_n^\prime\left(k_1 a\right)H_n\left(k_0 a\right)-\mu_1 H_n^\prime\left(k_0 a\right)J_n\left(k_1 a\right)},
+\mathcal{G}_n\left(\vec{a}_n\right)=-\frac{2i}{k_0 a\pi} \frac{\mathcal{G}_n\left(\vec{d}_n\right)}{\eta J_n^\prime\left(k_1 a\right)H_n\left(k_0 a\right)-\mu_1 H_n^\prime\left(k_0 a\right)J_n\left(k_1 a\right)},
 $$
 
-where the prime denotes differentiation with respect to the entire argument. Thus, the external field $E_0$ is determined. The coefficients $a_{n,j}$ of the individual fields are given by substituting the vector $\mathbf{d}_n$ in the above formula with the vector $\tilde{\mathbf{d}}_{n,j}$ given by
+where the prime denotes differentiation with respect to the entire argument. Thus, the external field $E_0$ is determined. The coefficients $a_{n,j}$ of the individual fields are given by substituting the vector $\vec{d}_n$ in the above formula with the vector $\tilde{\vec{d}}_{n,j}$ given by
 
 $$
 \tilde{d}_{n,j}=\left(0,\dots,0,\frac{e^{in\phi_j}}{I_j}J_n\left(k_1\rho_j\right),0,\dots,0\right)
@@ -125,7 +126,7 @@ E^{\text{surf}}\left(\phi\right)=E_0\left(a,\phi\right)=A\sum_{n=-\infty}^{+\inf
 $$
 
 $$
-H^{\text{surf}}\left(\phi\right)=\frac{1}{\mu_0}\frac{\partial E_0\left(\mathbf{\rho},\phi\right)}{\partial\rho} \bigg|_{\rho=a} = \frac{A}{\mu_0}\sum_{n=-\infty}^{+\infty}{\mathcal{G}_n\left(\mathbf{a}_n\right)\frac{\partial\mathcal{H}_{n,0}\left(\rho,\phi\right)}{\partial\rho}} \bigg|_{\rho=a}
+H^{\text{surf}}\left(\phi\right)=\frac{1}{\mu_0}\frac{\partial E_0\left(\vec{\rho},\phi\right)}{\partial\rho} \bigg|_{\rho=a} = \frac{A}{\mu_0}\sum_{n=-\infty}^{+\infty}{\mathcal{G}_n\left(\vec{a}_n\right)\frac{\partial\mathcal{H}_{n,0}\left(\rho,\phi\right)}{\partial\rho}} \bigg|_{\rho=a}
 $$
 
 we, finally, arrive at the following formulas

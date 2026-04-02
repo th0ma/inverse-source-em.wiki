@@ -113,7 +113,7 @@ $$
 \mathcal{G}_n\left(\vec{a}_n\right)=-\frac{2i}{k_0 a\pi} \frac{\mathcal{G}_n\left(\vec{d}_n\right)}{\eta J_n^\prime\left(k_1 a\right)H_n\left(k_0 a\right)-\mu_1 H_n^\prime\left(k_0 a\right)J_n\left(k_1 a\right)},
 $$
 
-where the prime denotes differentiation with respect to the entire argument. Thus, the external field $E_0$ is determined. The coefficients $a_{n,j}$ of the individual fields are given by substituting the vector $\vec{d}_n$ in the above formula with the vector $\tilde{\vec{d}}_{n,j}$ given by
+where the prime denotes differentiation with respect to the entire argument. Thus, the external field $E_0$ is determined. The coefficients $a_{n,j}$ of the individual fields are given by substituting the vector $d_n$ in the above formula with the vector $\tilde{d}_{n,j}$ given by
 
 $$
 \tilde{d}_{n,j}=\left(0,\dots,0,\frac{e^{in\phi_j}}{I_j}J_n\left(k_1\rho_j\right),0,\dots,0\right)
